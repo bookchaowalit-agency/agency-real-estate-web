@@ -231,3 +231,13 @@ a { color: inherit; }
    and keep the readiness gate off the deliverables grid (its padding shorthand drops .pseo-section's top padding). */
 .pseo-section-heading h2, .pseo-readiness h2, .pseo-card h2 { margin-top: .32em; }
 .pseo-readiness { margin-top: clamp(40px, 6vw, 72px); }
+
+/* Service workflow diagram (@bookchaowalit/ui-flow-diagram) in this site's colours */
+.flow-section { display: flex; flex-direction: column; gap: 18px; padding: clamp(76px, 10vw, 144px) 0; border-bottom: 1px solid var(--line); }
+.flow-section h2 { max-width: 620px; margin: 0; font-family: var(--display); font-size: clamp(37px, 5vw, 74px); font-weight: 600; letter-spacing: 0; line-height: .98; overflow-wrap: anywhere; }
+.site-shell .fd { --fd-ink: var(--ink); --fd-mute: var(--muted); --fd-line: var(--line); --fd-acc: var(--accent); --fd-box: var(--bg); }
+@media (min-width: 601px) { .site-shell .flow-section .fd-fig { height: 200px; } }
+@media (max-width: 650px) {
+  .flow-section { padding: 67px 0; }
+  .flow-section h2 { font-size: clamp(37px, 12vw, 62px); }
+}

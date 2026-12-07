@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import HomePage from '@/app/page';
+import { serviceFlow } from '@/lib/service-flow';
 import NotFound from '@/app/not-found';
 import ServicesPage from '@/app/services/page';
 import { PseoLandingPage } from '@/components/pseo-page';
@@ -49,5 +50,16 @@ describe('service pages', () => {
   it('renders the service index and the not-found page', () => {
     expect(renderToString(<ServicesPage />)).toContain(esc(pseoService.title));
     expect(renderToString(<NotFound />)).toContain('ไม่พบหน้านี้');
+  });
+});
+
+describe('service flow diagram', () => {
+  it('renders one box per workflow step and the first caption', () => {
+    // React marks text boundaries with <!-- --> comments; compare the text only.
+    const html = renderToString(<HomePage />).replace(/<!-- -->/g, '');
+    expect(serviceFlow.nodes).toHaveLength(pseoService.workflow.length);
+    expect(html).toContain('id="flow"');
+    expect(html).toContain(esc(serviceFlow.steps[0].text));
+    expect(html).toContain('1 / ' + serviceFlow.steps.length);
   });
 });
