@@ -18,8 +18,10 @@ describe('home page', () => {
     expect(html.replace(/<[^>]*>/g, "")).toContain(esc(site.promise));
     for (const item of site.scope) expect(html.replace(/<[^>]*>/g, "")).toContain(esc(item));
     expect(html).toContain(esc(readinessCopy(site.status).label));
-    expect(html).toContain('ยังไม่มี lead form หรือการรับข้อมูลลูกค้า');
-    expect(html).toContain('no client claims');
+    expect(html).toContain('ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า');
+    expect(html).toContain('ไม่มีชื่อหรือผลงานลูกค้า');
+    // Internal stage codes, palette names and status tags stay off the public page.
+    for (const note of ['no client claims', 'content-safe', 'message testing', `${site.stage} / ${site.status}`, site.design.material]) expect(html).not.toContain(esc(note));
   });
 
   it('links twice to the pre-rendered service page and has no form', () => {
