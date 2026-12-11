@@ -42,3 +42,15 @@ Vendored `app/design-floor/tokens.css` (header `css-vars` 1.0.0, แก้ไม
 | `--font-mono` | SFMono / Consolas / Liberation Mono / monospace ของระบบ แล้วต่อด้วย Noto Sans Thai | ตัวไทยในป้าย mono ใช้ Noto เมื่อ monospace ของระบบไม่มีตัวไทย ซึ่งเป็นกรณีปกติ |
 
 Dark mode: ไม่มี (visual world นี้มีธีมเดียว) Waivers: ไม่มี
+
+## Page structure
+
+หน้าแรกเป็นแปลนพื้น (floor plan) แผ่นเดียว: วงกลม grid A–D และเส้นบอกระยะด้านบน แล้วทุก section เป็นห้องที่มีผนัง 3px และช่องประตูพร้อมเส้นวงสวิง บนพื้นตาราง grid จาง ๆ
+
+- title bar: แบรนด์ซ้าย "SHEET A-11 · FLOOR PLAN" กลาง เมนูขวา
+- 01 ENTRY (#top): promise, thesis, CTA, สถานะ, fit, ลิงก์ service page; artifact แปลน DATA/ASSET/OPS เป็น key plan
+- 02 DATA: โจทย์ (h2 + problem) และ room schedule ของ buyer / offer / สถานะ
+- 03 ASSET (#offer): offer, offerDetail, scope เป็นห้องย่อย 2×2 (03.1–03.4) มีผนังกั้น, asset และ fit เป็น plan notes
+- 04 OPS (#flow): flow diagram เต็มความกว้าง
+- 05 ACCESS (#readiness): ข้อความซ้าย กล่อง readiness ขวา
+- เดสก์ท็อป DATA กับ ASSET อยู่ข้างกันใต้ ENTRY; ต่ำกว่า 1000px ห้องเรียงลงทีละห้อง ผนังและประตูยังอยู่

@@ -242,3 +242,82 @@ a { color: inherit; }
   .flow-section { padding: 67px 0; }
   .flow-section h2 { font-size: clamp(37px, 12vw, 62px); }
 }
+
+/*
+ * Page structure: a floor plan (2026-12-11). The home page is one plan sheet: grid bubbles (A–D) and a dimension
+ * line across the top, then rooms with 3px walls and a door gap with its swing — ENTRY (promise + the key plan
+ * artifact), DATA (problem + room schedule of buyer / offer / status), ASSET (offer, scope as four sub-rooms,
+ * asset and fit as plan notes), OPS (flow) and ACCESS (readiness). Scoped to .plan-shell so the service pages
+ * keep their layout.
+ */
+.plan-shell { --wall: 3px; background: var(--bg); }
+.plan-shell .plan-titlebar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; border-bottom: 1px solid var(--ink); }
+.plan-sheet { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 12px; line-height: 1.6; text-align: center; }
+.plan-shell .plan { padding-top: clamp(28px, 4vw, 48px); }
+.plan-axis { display: grid; grid-template-columns: repeat(4, 1fr); }
+.plan-axis span { display: grid; place-items: center; width: 32px; height: 32px; color: var(--ink); border: 1px solid var(--ink); border-radius: 50%; font-family: var(--mono); font-size: 12px; line-height: 1; }
+.plan-axis span:nth-child(2) { justify-self: center; transform: translateX(-50%); }
+.plan-axis span:nth-child(3) { justify-self: center; transform: translateX(50%); }
+.plan-axis span:last-child { justify-self: end; }
+.plan-dimension { display: flex; align-items: center; gap: 12px; margin: 10px 0 22px; color: var(--muted); font-family: var(--mono); font-size: 12px; line-height: 1.6; }
+.plan-dimension i { position: relative; flex: 1; height: 1px; background: var(--muted); }
+.plan-dimension i::before { position: absolute; top: -6px; width: 1px; height: 13px; background: var(--muted); content: ''; }
+.plan-dimension i:first-child::before { left: 0; }
+.plan-dimension i:last-child::before { right: 0; }
+
+.plan-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-top: var(--wall) solid var(--ink); border-left: var(--wall) solid var(--ink); background-color: var(--bg); background-image: linear-gradient(color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px); background-size: 24px 24px; }
+.plan-room-block { position: relative; grid-column: span 12; min-width: 0; padding: clamp(40px, 4vw, 56px) clamp(20px, 3.4vw, 48px) 76px; border-right: var(--wall) solid var(--ink); border-bottom: var(--wall) solid var(--ink); }
+.plan-room-block > * { min-width: 0; }
+/* Door gap in the bottom wall with its swing: the leaf is the vertical line, the arc is the swing. */
+.plan-room-block::after { position: absolute; right: 48px; bottom: calc(var(--wall) * -1); width: 52px; height: var(--wall); background: var(--bg); content: ''; }
+.plan-room-block::before { position: absolute; right: 48px; bottom: 0; width: 52px; height: 52px; border-top: 1px solid var(--accent); border-left: 1px solid var(--accent); border-top-left-radius: 100%; content: ''; pointer-events: none; }
+.plan-tag { position: absolute; top: 12px; left: clamp(20px, 3.4vw, 48px); display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--ink); font-family: var(--mono); font-size: 12px; line-height: 1.6; letter-spacing: .06em; }
+.plan-tag span { display: inline-grid; place-items: center; min-width: 26px; height: 20px; padding: 0 4px; color: var(--inverse-ink); background: var(--inverse); }
+
+.plan-shell .plan-entry { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); gap: clamp(28px, 5vw, 72px); align-items: center; min-height: 0; background: color-mix(in srgb, var(--bg) 88%, transparent); }
+.plan-shell .plan-keyplan { min-height: 0; padding: 18px; background: var(--bg); border: 1px solid var(--ink); box-shadow: none; }
+.plan-shell .plan-keyplan::before { display: none; }
+.plan-shell .plan-keyplan .artifact { min-height: 300px; }
+
+.plan-data { grid-column: 1 / 6; background: color-mix(in srgb, var(--panel) 55%, transparent); }
+.plan-asset { grid-column: 6 / 13; background: color-mix(in srgb, var(--bg) 85%, transparent); }
+.plan-room-block h2, .plan-shell .flow-section h2 { max-width: none; margin: 0; font-family: var(--serif); font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; letter-spacing: normal; line-height: 1.35; overflow-wrap: anywhere; }
+.plan-lead { margin: 18px 0 0; font-family: var(--serif); font-size: clamp(19px, 1.8vw, 23px); line-height: 1.7; overflow-wrap: anywhere; }
+.plan-detail { max-width: 640px; margin: 14px 0 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.plan-schedule, .plan-notes { margin: 26px 0 0; border-top: 1px solid var(--ink); }
+.plan-schedule div, .plan-notes div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.plan-schedule dt, .plan-notes dt { color: var(--muted); font-family: var(--mono); font-size: 13px; line-height: 1.6; }
+.plan-schedule dd, .plan-notes dd { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
+.plan-notes dd { font-weight: 400; }
+.plan-subhead { margin: 24px 0 10px; color: var(--muted); font-size: 14px; font-weight: 600; line-height: 1.6; }
+/* Scope items as sub-rooms: thin partition walls inside ASSET. */
+.plan-subrooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); }
+.plan-subrooms li { display: grid; align-content: space-between; gap: 18px; min-height: 104px; padding: 12px 14px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.plan-subrooms li > span { color: var(--muted); font-family: var(--mono); font-size: 12px; line-height: 1.6; }
+.plan-subrooms strong { font-family: var(--serif); font-size: clamp(18px, 1.7vw, 22px); font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+
+.plan-shell .plan-ops.flow-section { display: block; padding-bottom: 76px; }
+.plan-shell .plan-ops .fd { margin-top: 18px; }
+
+.plan-shell .plan-access { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 64px); align-items: end; }
+.plan-access > div:first-of-type p { max-width: 460px; margin: 18px 0 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+
+.plan-shell .plan-footer { margin-top: 28px; border-top: 1px solid var(--ink); }
+
+@media (max-width: 1000px) {
+  .plan-data, .plan-asset { grid-column: span 12; }
+  .plan-shell .plan-entry { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .plan-shell { --wall: 2px; }
+  .plan-shell .plan-titlebar { grid-template-columns: 1fr; }
+  .plan-sheet { text-align: left; }
+  .plan-shell .plan-access { grid-template-columns: 1fr; }
+  .plan-room-block { padding: 54px 16px 64px; }
+  .plan-tag { left: 16px; }
+  .plan-room-block::after, .plan-room-block::before { right: 24px; width: 40px; }
+  .plan-room-block::before { height: 40px; }
+  .plan-schedule div, .plan-notes div { grid-template-columns: 1fr; gap: 2px; }
+  .plan-subrooms li { min-height: 88px; }
+  .plan-shell .plan-keyplan .artifact { min-height: 260px; }
+}
