@@ -1,0 +1,22 @@
+/*
+ * Real Estate visual world (sand / terracotta / plan line), expressed in the design-floor token names.
+ * Loaded after design-floor/tokens.css, which stays an unchanged copy (ADR-0007).
+ */
+
+:root {
+  --color-bg: #e9dfd1;
+  --color-surface: #d9c8b6;
+  --color-fg: #302521;
+  --color-fg-muted: #605147;
+  --color-accent: #b85c41;
+  --color-accent-fg: #f5eee4;
+  --color-border: #bba793;
+  --color-focus: #302521; /* the focus ring is --ink: ux-floor.css falls back to it */
+
+  /* next/font/local exposes the renamed Noto faces as these variables. */
+  --font-sans: var(--font-sans-thai), Arial, sans-serif;
+  --font-serif: var(--font-serif-thai), Georgia, "Times New Roman", serif;
+  /* The original mono stack for Latin; Thai glyphs the monospace font lacks fall through to the Thai face
+     after it, not to an OS font. */
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace, var(--font-sans-thai);
+}
