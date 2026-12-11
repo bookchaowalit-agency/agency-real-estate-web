@@ -2,11 +2,25 @@
 
 ## Visual authority
 
-เว็บนี้เป็น public showcase แบบ static สำหรับ Real Estate และใช้ visual world เฉพาะของ vertical นี้: sand / terracotta / plan line
+เว็บนี้เป็น public showcase แบบ static สำหรับ Real Estate และใช้ visual world เฉพาะของ vertical นี้: drafting white / plan ink / moss
 
 ## First viewport
 
 หน้าแรกเริ่มด้วย promise ที่อธิบายการตัดสินใจที่ช่วยได้ ต่อด้วย thesis, working artifact, buyer/offer/status signal และ CTA ไปยัง scope ที่มีจริง
+
+
+## Identity (round 2, 2026-12-11)
+
+Own mark, header, nav, button, heading style and hero drawing, so the site no longer shares the agency number box, nav, button and the repeated heading style.
+
+Split from the industrial field manual (both were beige + rust + typewriter labels + dark number box). This site changed, as the one that fitted that look less:
+- **Palette**: drafting white `#fbfaf6`, plan ink `#1b1d1a`, one moss accent `#4e6124` (6.57:1 on the page, 5.86:1 on the panel), sage panel `#eceee4`, muted `#545a50` (6.8:1). Table below updated.
+- **Type**: heavy Noto Sans Thai for h1/h2 (no serif); labels are spaced sans capitals (`--mono` points at the sans face on the home page), no typewriter labels. The square background grid is gone; walls are 6px black.
+- **Shape language**: the arch and the door swing — arched moss button (doorway), arched readiness card, round room bubbles for tags and nav numbers, door-swing marks on the scope sub-rooms.
+- **Mark**: a key plan (quadrant circle, one moss quadrant, north arrow), `components/site-mark.tsx`, also on service pages and in the footer.
+- **Nav**: pill room tags with a black number bubble (03 / 05 / ↗). **Footer**: a plan legend (wall / door / window) above the links.
+- **Headings**: the problem heading carries a moss dimension line with end ticks.
+- **Hero artifact**: `components/floor-plan.tsx`, a real plan drawing: poché walls, partitions, windows, door swings, stair, furniture outlines, column grid A–C, section mark, north arrow, a scale bar without figures; rooms DATA / ASSET / OPS. Decorative, `aria-hidden`.
 
 ## Signature artifact
 
@@ -30,14 +44,14 @@ Vendored `app/design-floor/tokens.css` (header `css-vars` 1.0.0, แก้ไม
 
 | Token | ค่า | หมายเหตุ |
 |---|---|---|
-| `--color-bg` | `#e9dfd1` | พื้นหลัง (`--bg`) |
-| `--color-surface` | `#d9c8b6` | panel (`--panel`) |
-| `--color-fg` | `#302521` | ตัวอักษรหลัก (`--ink`) 11.29:1 บนพื้นหลัง |
-| `--color-fg-muted` | `#605147` | ตัวอักษรรอง (`--muted`) 5.76:1 บนพื้นหลัง, 4.66:1 บน panel |
-| `--color-accent` | `#b85c41` | สีเน้น (`--accent`) |
-| `--color-accent-fg` | `#f5eee4` | ตัวอักษรบนพื้นสีเน้น 3.92:1 (ยังไม่มีหน้าไหนใช้) |
-| `--color-border` | `#bba793` | เส้น (`--line`) |
-| `--color-focus` | `#302521` | focus ring ใช้ `--ink` ตาม ux-floor.css, 11.29:1 บนพื้นหลัง (เกณฑ์ ≥ 3:1) |
+| `--color-bg` | `#fbfaf6` | พื้นหลัง (`--bg`) |
+| `--color-surface` | `#eceee4` | panel (`--panel`) |
+| `--color-fg` | `#1b1d1a` | ตัวอักษรหลัก (`--ink`) 16.25:1 บนพื้นหลัง |
+| `--color-fg-muted` | `#545a50` | ตัวอักษรรอง (`--muted`) 6.80:1 บนพื้นหลัง, 6.06:1 บน panel |
+| `--color-accent` | `#4e6124` | สีเน้น (`--accent`) 6.57:1 บนพื้นหลัง |
+| `--color-accent-fg` | `#fbfaf6` | ตัวอักษรบนพื้นสีเน้น 6.57:1 (ปุ่มหลักหน้าแรก) |
+| `--color-border` | `#c4c8bb` | เส้น (`--line`) |
+| `--color-focus` | `#1b1d1a` | focus ring ใช้ `--ink` ตาม ux-floor.css, 16.25:1 บนพื้นหลัง (เกณฑ์ ≥ 3:1) |
 | `--font-sans` / `--font-serif` | Noto Sans Thai / Noto Serif Thai ผ่าน `next/font/local` | |
 | `--font-mono` | SFMono / Consolas / Liberation Mono / monospace ของระบบ แล้วต่อด้วย Noto Sans Thai | ตัวไทยในป้าย mono ใช้ Noto เมื่อ monospace ของระบบไม่มีตัวไทย ซึ่งเป็นกรณีปกติ |
 
