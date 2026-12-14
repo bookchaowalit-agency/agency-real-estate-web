@@ -1,4 +1,3 @@
-import { SiteMark } from '@/components/site-mark';
 import Link from 'next/link';
 import SiteLinks from '@/components/site-links';
 import { readinessCopy } from '@/lib/readiness';
@@ -7,7 +6,7 @@ import { pseoService, type PseoService } from '@/lib/pseo';
 import { serviceStructuredData } from '@/lib/structured-data';
 
 export function PseoHeader() {
-  return <header className="pseo-header"><Link className="pseo-brand" href="/"><SiteMark /><span><strong>{site.name}</strong><small>{site.thaiName}</small></span></Link><nav className="pseo-nav" aria-label="เมนู service"><Link href="/">หน้าแรก</Link><Link href={`/services/${pseoService.slug}/`}>บริการ</Link></nav></header>;
+  return <header className="pseo-header"><Link className="pseo-brand" href="/"><span className="pseo-brand-mark" aria-hidden="true">{String(site.number).padStart(2, '0')}</span><span><strong>{site.name}</strong><small>{site.thaiName}</small></span></Link><nav className="pseo-nav" aria-label="เมนู service"><Link href="/">หน้าแรก</Link><Link href={`/services/${pseoService.slug}/`}>บริการ</Link></nav></header>;
 }
 
 export function PseoLandingPage({ service = pseoService }: { service?: PseoService }) {
