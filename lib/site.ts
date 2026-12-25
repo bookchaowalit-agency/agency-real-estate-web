@@ -3,20 +3,27 @@ export const site = {
   "slug": "real-estate",
   "name": "Real Estate",
   "thaiName": "อสังหาริมทรัพย์",
-  "buyer": "Property owner, developer และ operator",
-  "promise": "เปลี่ยนข้อมูล ทำเล และการดำเนินงานให้เป็นการตัดสินใจด้านทรัพย์สินที่ดีขึ้น",
-  "problem": "ข้อมูลทำเล สินทรัพย์ และการดำเนินงานยังไม่ถูกเชื่อมเป็นแผนลงทุนหรือปฏิบัติการ",
-  "offer": "Property data and operations strategy (future)",
-  "offerDetail": "วาง data, operations และ asset decision map สำหรับ portfolio อสังหาริมทรัพย์",
-  "fit": "หน้า portfolio สำหรับความสามารถในอนาคต ยังไม่ใช่โครงการนายหน้า หรือการรับประกันผลตอบแทน",
-  "cta": "ดู future capability",
+  "buyer": "เจ้าของทรัพย์สิน ผู้พัฒนาโครงการ และผู้บริหารอาคาร",
+  "promise": "ตัดสินใจเรื่องอาคารและที่ดินจากข้อมูลชุดเดียวกัน",
+  "problem": "ข้อมูลทำเล ทรัพย์สิน และการดูแลอาคารอยู่แยกกัน จึงวางแผนลงทุนหรือดูแลต่อได้ยาก",
+  "offer": "วางแผนข้อมูลและการดูแลทรัพย์สิน (แผนในอนาคต)",
+  "offerDetail": "จัดข้อมูลทรัพย์สินและการดูแลให้เป็นแผนผังเดียว สำหรับใช้ตัดสินใจเรื่องทรัพย์สินที่ถืออยู่",
+  "fit": "เป็นความสามารถที่วางแผนไว้ในอนาคต ยังไม่ใช่บริการนายหน้า และไม่รับประกันผลตอบแทน",
+  "cta": "ดูขอบเขตที่วางแผนไว้",
   "scope": [
     "Advisory",
     "Development",
     "Property operations",
     "Asset strategy"
   ],
-  "asset": "Land · property portfolio · operating rights",
+  // Thai wording for the pages. "scope" above stays ASCII: the social card font has no Thai glyphs.
+  "scopeLabels": [
+    "ให้คำปรึกษา",
+    "พัฒนาโครงการ",
+    "ดูแลอาคาร",
+    "กลยุทธ์ทรัพย์สิน"
+  ],
+  "asset": "ที่ดิน · ทรัพย์สินที่ถืออยู่ · สิทธิ์ดำเนินงาน",
   "stage": "P3",
   "status": "locked",
   "design": {
@@ -26,8 +33,8 @@ export const site = {
     "motif": "architectural",
     "world": "Architectural plan for property operations",
     "material": "sand / terracotta / plan line",
-    "thesis": "เชื่อมทำเล สินทรัพย์ และ operations ให้การตัดสินใจด้านทรัพย์สินมีโครงสร้าง",
-    "artifactCaption": "A property operating map, not brokerage and not a return guarantee.",
+    "thesis": "เอาทำเล ทรัพย์สิน และการดูแลมาไว้ด้วยกัน ให้ตัดสินใจได้เป็นขั้นตอน",
+    "artifactCaption": "ตัวอย่างแผนข้อมูลของอาคารหนึ่งหลัง ไม่ใช่งานนายหน้า และไม่รับประกันผลตอบแทน",
     "colors": {
       "bg": "#e9dfd1",
       "ink": "#302521",

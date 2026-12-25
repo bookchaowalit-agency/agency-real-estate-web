@@ -324,3 +324,12 @@ a { color: inherit; }
   .plan-subrooms li { min-height: 88px; }
   .plan-shell .plan-keyplan .artifact { min-height: 260px; }
 }
+
+/* Buttons and links people read: 14px or more. */
+.pseo-shell .pseo-button, .pseo-shell .pseo-text-link, .pseo-shell .pseo-aside dd, .pseo-shell .pseo-footer { font-size: 14px; }
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { line-height: 1.75; overflow-wrap: anywhere; }
+/* Example plan: the three rooms are joined edge to edge; phones get air under the room tag. */
+.artifact-architectural .plan-door { left: 53%; width: 9%; }
+.artifact-architectural::after { position: absolute; top: 49%; left: 32%; width: 1px; height: 11%; background: var(--accent); content: ''; }
+@media (max-width: 600px) { .plan-shell .plan-entry h1 { margin-top: 24px; } }

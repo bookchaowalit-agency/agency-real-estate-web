@@ -16,7 +16,8 @@ describe('home page', () => {
   it('renders the promise, scope, readiness and the no-intake notice', () => {
     const html = renderToString(<HomePage />);
     expect(html.replace(/<[^>]*>/g, "")).toContain(esc(site.promise));
-    for (const item of site.scope) expect(html.replace(/<[^>]*>/g, "")).toContain(esc(item));
+    expect(site.scopeLabels).toHaveLength(site.scope.length);
+    for (const item of site.scopeLabels) expect(html.replace(/<[^>]*>/g, "")).toContain(esc(item));
     expect(html).toContain(esc(readinessCopy(site.status).label));
     expect(html).toContain('ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า');
     expect(html).toContain('ไม่มีชื่อหรือผลงานลูกค้า');
@@ -48,7 +49,7 @@ describe('service pages', () => {
     expect(html).toContain(esc(pseoService.title));
     for (const item of [...pseoService.workflow, ...pseoService.deliverables, ...pseoService.evidence]) expect(html).toContain(esc(item));
     expect(html).toContain(esc(pseoService.readiness));
-    expect(html).toContain('no inquiry intake');
+    expect(html).toContain('ยังไม่รับงานและไม่เก็บข้อมูลผ่านหน้านี้');
     expect(html).not.toMatch(/<form/);
   });
 
@@ -62,6 +63,7 @@ describe('service pages', () => {
   it('renders the service index and the not-found page', () => {
     expect(renderToString(<ServicesPage />)).toContain(esc(pseoService.title));
     expect(renderToString(<NotFound />)).toContain('ไม่พบหน้านี้');
+    expect(renderToString(<NotFound />)).toContain('href="/"');
   });
 });
 

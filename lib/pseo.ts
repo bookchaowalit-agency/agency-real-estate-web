@@ -21,30 +21,30 @@ export type PseoService = Readonly<{
 export const pseoService: PseoService = {
   "kind": "service",
   "slug": "property-data-operations-strategy",
-  "name": "Property data and operations strategy (future)",
-  "title": "Property Data & Operations Strategy สำหรับเจ้าของสินทรัพย์",
-  "description": "วาง data, operations และ asset decision map สำหรับ portfolio อสังหาริมทรัพย์",
-  "intent": "ต้องการเชื่อมข้อมูลทำเล สินทรัพย์ และการดำเนินงานให้ตัดสินใจ property ได้เป็นระบบ",
-  "buyer": "Property owner, developer และ operator",
-  "context": "เป็น future capability สำหรับ strategy และ operating model ยังไม่ใช่นายหน้าและไม่รับประกันผลตอบแทน",
+  "name": "วางแผนข้อมูลและการดูแลทรัพย์สิน (แผนในอนาคต)",
+  "title": "วางแผนข้อมูลและการดูแลอาคาร สำหรับเจ้าของทรัพย์สิน",
+  "description": "จัดข้อมูลทรัพย์สินและการดูแลให้เป็นแผนผังเดียว สำหรับใช้ตัดสินใจเรื่องทรัพย์สินที่ถืออยู่",
+  "intent": "ต้องการเอาข้อมูลทำเล ทรัพย์สิน และการดูแลมาใช้ตัดสินใจอย่างเป็นระบบ",
+  "buyer": "เจ้าของทรัพย์สิน ผู้พัฒนาโครงการ และผู้บริหารอาคาร",
+  "context": "เป็นบริการที่วางแผนไว้ในอนาคต ด้านกลยุทธ์และวิธีดูแลทรัพย์สิน ยังไม่ใช่นายหน้า และไม่รับประกันผลตอบแทน",
   "workflow": [
-    "กำหนด asset portfolio และ decision ที่ต้องการตอบ",
-    "ทำ inventory ของ location, property และ operating data",
-    "แยก source, assumption, constraint และ owner",
-    "ส่ง asset decision map ให้ owner เลือก pilot"
+    "ตกลงว่ามีทรัพย์สินอะไร และอยากตัดสินใจเรื่องอะไร",
+    "รวบรวมข้อมูลทำเล ตัวอาคาร และการดูแล",
+    "แยกแหล่งข้อมูล สมมติฐาน ข้อจำกัด และคนรับผิดชอบ",
+    "ส่งแผนผังการตัดสินใจให้เจ้าของเลือกเรื่องที่จะทดลอง"
   ],
   "deliverables": [
-    "property data inventory",
-    "asset/operations decision map",
-    "data quality และ owner register",
-    "pilot scope และ review cadence"
+    "บัญชีข้อมูลทรัพย์สิน",
+    "แผนผังการตัดสินใจเรื่องทรัพย์สินและการดูแล",
+    "ตารางคุณภาพข้อมูลและคนรับผิดชอบ",
+    "ขอบเขตการทดลองและรอบทบทวน"
   ],
   "evidence": [
-    "ไม่อ้าง valuation, occupancy, yield หรือ market data ที่ไม่ได้ตรวจ",
-    "ไม่เก็บข้อมูลผู้เช่าหรือเอกสารสิทธิ์ใน public repo",
-    "งานนายหน้า กฎหมาย และการประเมินใช้ผู้มีคุณสมบัติเหมาะสม"
+    "ไม่อ้างราคาประเมิน อัตราเช่า ผลตอบแทน หรือข้อมูลตลาดที่ไม่ได้ตรวจ",
+    "เว็บนี้ไม่เก็บข้อมูลผู้เช่าหรือเอกสารสิทธิ์",
+    "งานนายหน้า กฎหมาย และการประเมินราคา ต้องใช้ผู้มีคุณสมบัติเหมาะสม"
   ],
-  "readiness": "ต้องมี property owner, data permission, legal/privacy reviewer และ operations lead ก่อนเปิด inquiry",
+  "readiness": "ต้องมีเจ้าของทรัพย์สิน สิทธิ์ใช้ข้อมูล คนตรวจด้านกฎหมายและข้อมูลส่วนบุคคล และหัวหน้าฝ่ายดูแลอาคาร ก่อนเปิดรับงาน",
   "agencySlug": "real-estate",
   "agencyName": "Real Estate",
   "agencyThaiName": "อสังหาริมทรัพย์",
