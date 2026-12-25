@@ -122,7 +122,7 @@ export default function HomePage() {
           <section id="readiness" className="plan-room-block plan-access" aria-labelledby="readiness-title">
             <p className="plan-tag" aria-hidden="true"><span>05</span>ACCESS</p>
             <div><h2 id="readiness-title">สถานะที่พูดได้ตรง ๆ</h2><p>หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p></div>
-            <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}<a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div>
+            <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* The advisory service stays closed; rooms go through the property site (owner approval 2026-12-25, AGENTS.md). */}<p>หาห้อง หรือมีห้องให้เช่าหรือขาย ใช้เว็บบ้านกลางของเราได้แล้ว</p><div style={{ display: 'flex', flexWrap: 'wrap', columnGap: 20 }}><a className="readiness-link" href="https://baanklang.vercel.app/wanted">ฝากหาห้อง <span aria-hidden="true">↗</span></a> <a className="readiness-link" href="https://baanklang.vercel.app/post">ฝากห้องฟรี <span aria-hidden="true">↗</span></a> <a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div></div>
           </section>
         </div>
 

@@ -12,6 +12,7 @@ testing only: one home page and one service page, built from data in `lib/`.
 ## What it does not do
 
 - A property operating map, not brokerage and not a return guarantee.
+- The home page links out to https://baanklang.vercel.app/wanted and https://baanklang.vercel.app/post; nothing is collected here.
 - No inquiry intake, contact form, client records or case studies. Earlier freelance/client work is not counted as an
   agency customer here.
 - It is `noindex` with `Disallow: /` unless `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_SITE_INDEXABLE=true` are both set

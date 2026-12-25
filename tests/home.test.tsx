@@ -32,6 +32,16 @@ describe('home page', () => {
   });
 });
 
+describe('intake link', () => {
+  it('leads out to the approved form once, from the home page only', () => {
+    const html = renderToString(<HomePage />);
+    expect(html.split('href="https://baanklang.vercel.app/wanted"')).toHaveLength(2);
+    expect(html.split('href="https://baanklang.vercel.app/post"')).toHaveLength(2);
+    expect(html.slice(html.lastIndexOf('<footer'))).not.toContain('https://baanklang.vercel.app/');
+    for (const page of [<PseoLandingPage key="service" />, <ServicesPage key="index" />, <NotFound key="missing" />]) expect(renderToString(page)).not.toMatch(/crm\.bookchaowalit\.com|baanklang/);
+  });
+});
+
 describe('service pages', () => {
   it('renders the workflow, deliverables, evidence boundary and readiness gate', () => {
     const html = renderToString(<PseoLandingPage />);

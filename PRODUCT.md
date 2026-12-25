@@ -24,6 +24,8 @@ send anything.
 3. Search engines are kept out by default (`noindex, nofollow`, `Disallow: /`, empty sitemap). Indexing turns on only
    when an approved `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_SITE_INDEXABLE=true` are set at build time.
 4. Browser errors go to Sentry (errors only, personal data stripped) when `NEXT_PUBLIC_SENTRY_DSN` is set.
+5. Two links on the home page lead out to the property site: ask for a room (`/wanted`) and list a room (`/post`)
+   (owner approval 2026-12-25). The forms and the data live there, not here.
 
 ## What does not work (and must not be claimed)
 

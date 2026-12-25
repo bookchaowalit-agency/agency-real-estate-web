@@ -22,7 +22,8 @@ flowchart TD
   VISITOR["visitor"] --> HOME["/ home: promise, scope, readiness note"]
   VISITOR --> SERVICE["/services/ and /services/property-data-operations-strategy/ (Service + BreadcrumbList JSON-LD)"]
   VISITOR --> OTHER["unknown path: not-found page"]
-  HOME --> NOFORM["dead end: no form, no API, no database, no inquiry intake"]
+  HOME --> INTAKE["link out: https://baanklang.vercel.app/wanted and https://baanklang.vercel.app/post"]
+  HOME --> NOFORM["this site: no form, no API, no database, no inquiry intake"]
   HOME --> PORTFOLIO["out-link to agency portfolio, privacy, status, mail"]
   SERVICE --> NOFORM
   VERCEL --> VISITOR
