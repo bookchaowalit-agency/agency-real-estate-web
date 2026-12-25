@@ -33,7 +33,7 @@ function Artifact() {
     case 'clinical':
       return <div className="artifact artifact-clinical" aria-hidden="true"><div className="clinical-pulse"><i /><i /><i /><i /><i /></div><strong>SAFETY FIRST / EVIDENCE NEXT</strong><small>qualified review boundary</small></div>;
     case 'architectural':
-      return <div className="artifact artifact-architectural" aria-hidden="true"><div className="plan-room room-one">DATA</div><div className="plan-room room-two">ASSET</div><div className="plan-room room-three">OPS</div><div className="plan-door" /><strong>PROPERTY OPERATING PLAN</strong></div>;
+      return <div className="artifact artifact-architectural" aria-hidden="true"><div className="plan-room room-one">ข้อมูล</div><div className="plan-room room-two">ทรัพย์สิน</div><div className="plan-room room-three">การดูแล</div><div className="plan-door" /><strong>ตัวอย่างแผนอาคาร</strong></div>;
     case 'solarfield':
       return <div className="artifact artifact-solarfield" aria-hidden="true"><div className="solar-sun" /><span className="solar-orbit solar-orbit-one" /><span className="solar-orbit solar-orbit-two" /><strong>PROJECT / PERMIT / GRID</strong><small>OPERATING RISK VISIBLE</small></div>;
     case 'missionbrief':
@@ -82,21 +82,21 @@ export default function HomePage() {
               </div>
               {/* No portfolio link here: the readiness note below holds the page's one link to it (pSEO plan). */}
               {locked ? <p className="locked-note">{site.fit}</p> : null}
-              <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
+              <Link className="pseo-home-link" href={servicePath}>ดูรายละเอียดบริการ <span aria-hidden="true">↗</span></Link>
             </div>
             <div className="hero-art plan-keyplan">
               <Artifact />
-              <p className="artifact-caption" lang="en">{site.design.artifactCaption}</p>
+              <p className="artifact-caption">{site.design.artifactCaption}</p>
             </div>
           </section>
 
           <section className="plan-room-block plan-data" aria-labelledby="data-title">
             <p className="plan-tag" aria-hidden="true"><span>02</span>DATA</p>
-            <h2 id="data-title">โจทย์ที่ต้องทำให้เห็นชัด</h2>
+            <h2 id="data-title">ปัญหาที่อยากช่วยแก้</h2>
             <p className="plan-lead">{site.problem}</p>
-            <dl className="plan-schedule" aria-label="ขอบเขตของ vertical">
+            <dl className="plan-schedule" aria-label="สรุปบริการ">
               <div><dt>สำหรับใคร</dt><dd>{site.buyer}</dd></div>
-              <div><dt>เริ่มจาก</dt><dd><LangText text={site.offer} /></dd></div>
+              <div><dt>บริการแรก</dt><dd><LangText text={site.offer} /></dd></div>
               <div><dt>สถานะ</dt><dd>{readiness.label}</dd></div>
             </dl>
           </section>
@@ -105,28 +105,28 @@ export default function HomePage() {
             <p className="plan-tag" aria-hidden="true"><span>03</span>ASSET</p>
             <h2 id="offer-title"><LangText text={site.offer} /></h2>
             <p className="plan-detail">{site.offerDetail}</p>
-            <h3 className="plan-subhead">ขอบเขตตั้งต้น</h3>
-            <ul className="plan-subrooms">{site.scope.map((item, index) => <li key={item}><span aria-hidden="true">03.{index + 1}</span><strong><LangText text={item} /></strong></li>)}</ul>
+            <h3 className="plan-subhead">ขอบเขตที่วางแผนไว้</h3>
+            <ul className="plan-subrooms">{site.scopeLabels.map((item, index) => <li key={item}><span aria-hidden="true">03.{index + 1}</span><strong><LangText text={item} /></strong></li>)}</ul>
             <dl className="plan-notes">
-              <div><dt>สิ่งที่ต้อง build</dt><dd><LangText text={site.asset} /></dd></div>
-              <div><dt>fit ตอนนี้</dt><dd>{site.fit}</dd></div>
+              <div><dt>สิ่งที่จะได้</dt><dd><ul className="plain-list">{pseoService.deliverables.map((item) => <li key={item}>{item}</li>)}</ul></dd></div>
+              <div><dt>ข้อจำกัดที่ควรรู้</dt><dd><ul className="plain-list">{pseoService.evidence.map((item) => <li key={item}>{item}</li>)}</ul></dd></div>
             </dl>
           </section>
 
           <section id="flow" className="plan-room-block plan-ops flow-section" aria-labelledby="flow-title">
             <p className="plan-tag" aria-hidden="true"><span>04</span>OPS</p>
-            <h2 id="flow-title">ขั้นตอนทำงาน</h2>
+            <h2 id="flow-title">เริ่มอย่างไร</h2>
             <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
           </section>
 
           <section id="readiness" className="plan-room-block plan-access" aria-labelledby="readiness-title">
             <p className="plan-tag" aria-hidden="true"><span>05</span>ACCESS</p>
-            <div><h2 id="readiness-title">สถานะที่พูดได้ตรง ๆ</h2><p>หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p></div>
-            <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}<a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div>
+            <div><h2 id="readiness-title">ตอนนี้อยู่ขั้นไหน</h2><p>หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p></div>
+            <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* The advisory service stays closed; rooms go through the property site (owner approval 2026-12-25, AGENTS.md). */}<p>หาห้อง หรือมีห้องให้เช่าหรือขาย ใช้เว็บบ้านกลางของเราได้แล้ว</p><div style={{ display: 'flex', flexWrap: 'wrap', columnGap: 20 }}><a className="readiness-link" href="https://baanklang.vercel.app/wanted">ฝากหาห้อง <span aria-hidden="true">↗</span></a> <a className="readiness-link" href="https://baanklang.vercel.app/post">ฝากห้องฟรี <span aria-hidden="true">↗</span></a> <a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div></div>
           </section>
         </div>
 
-        <footer className="site-footer plan-footer"><span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+        <footer className="site-footer plan-footer"><span>{site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
       </main>
     </div>
   );

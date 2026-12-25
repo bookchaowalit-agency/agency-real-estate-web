@@ -16,7 +16,8 @@ describe('home page', () => {
   it('renders the promise, scope, readiness and the no-intake notice', () => {
     const html = renderToString(<HomePage />);
     expect(html.replace(/<[^>]*>/g, "")).toContain(esc(site.promise));
-    for (const item of site.scope) expect(html.replace(/<[^>]*>/g, "")).toContain(esc(item));
+    expect(site.scopeLabels).toHaveLength(site.scope.length);
+    for (const item of site.scopeLabels) expect(html.replace(/<[^>]*>/g, "")).toContain(esc(item));
     expect(html).toContain(esc(readinessCopy(site.status).label));
     expect(html).toContain('ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า');
     expect(html).toContain('ไม่มีชื่อหรือผลงานลูกค้า');
@@ -32,13 +33,23 @@ describe('home page', () => {
   });
 });
 
+describe('intake link', () => {
+  it('leads out to the approved form once, from the home page only', () => {
+    const html = renderToString(<HomePage />);
+    expect(html.split('href="https://baanklang.vercel.app/wanted"')).toHaveLength(2);
+    expect(html.split('href="https://baanklang.vercel.app/post"')).toHaveLength(2);
+    expect(html.slice(html.lastIndexOf('<footer'))).not.toContain('https://baanklang.vercel.app/');
+    for (const page of [<PseoLandingPage key="service" />, <ServicesPage key="index" />, <NotFound key="missing" />]) expect(renderToString(page)).not.toMatch(/crm\.bookchaowalit\.com|baanklang/);
+  });
+});
+
 describe('service pages', () => {
   it('renders the workflow, deliverables, evidence boundary and readiness gate', () => {
     const html = renderToString(<PseoLandingPage />);
     expect(html).toContain(esc(pseoService.title));
     for (const item of [...pseoService.workflow, ...pseoService.deliverables, ...pseoService.evidence]) expect(html).toContain(esc(item));
     expect(html).toContain(esc(pseoService.readiness));
-    expect(html).toContain('no inquiry intake');
+    expect(html).toContain('ยังไม่รับงานและไม่เก็บข้อมูลผ่านหน้านี้');
     expect(html).not.toMatch(/<form/);
   });
 
@@ -52,6 +63,7 @@ describe('service pages', () => {
   it('renders the service index and the not-found page', () => {
     expect(renderToString(<ServicesPage />)).toContain(esc(pseoService.title));
     expect(renderToString(<NotFound />)).toContain('ไม่พบหน้านี้');
+    expect(renderToString(<NotFound />)).toContain('href="/"');
   });
 });
 

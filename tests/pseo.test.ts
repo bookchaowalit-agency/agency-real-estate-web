@@ -30,7 +30,7 @@ describe('service page data', () => {
     const known = await generateMetadata({ params: Promise.resolve({ slug: pseoService.slug }) });
     expect(known.title).toBe(pseoService.title);
     const unknown = await generateMetadata({ params: Promise.resolve({ slug: 'nope' }) });
-    expect(unknown.title).toBe('Service');
+    expect(unknown.title).toBe('บริการ');
   });
 });
 
