@@ -46,7 +46,14 @@ async function send(res, status, file) {
 }
 
 const server = createServer(async (req, res) => {
-  const path = decodeURIComponent(new URL(req.url ?? "/", "http://localhost").pathname);
+  let path;
+  try {
+    path = decodeURIComponent(new URL(req.url ?? "/", "http://localhost").pathname);
+  } catch {
+    // A malformed %-sequence or address: answer it, do not crash.
+    res.writeHead(400, { "Content-Type": "text/plain" });
+    return res.end("Bad request");
+  }
   const safe = normalize(path).replace(/^(\.\.[/\\])+/, "");
   for (const file of [
     join(root, safe),

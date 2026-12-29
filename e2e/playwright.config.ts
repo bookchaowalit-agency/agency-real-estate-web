@@ -24,6 +24,8 @@ export default defineConfig({
     url: `http://localhost:${port}`,
     timeout: 240_000,
     reuseExistingServer: false,
-    env: { NEXT_TELEMETRY_DISABLED: "1" },
+    // The suite checks the site as shipped, kept out of search engines: an indexing opt-in set in the shell or an
+    // env file must not reach the test build.
+    env: { NEXT_TELEMETRY_DISABLED: "1", NEXT_PUBLIC_SITE_INDEXABLE: "false" },
   },
 });

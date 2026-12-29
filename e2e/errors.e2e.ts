@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 // Plain Playwright on purpose: a 404 is the expected answer here, so the shared fixture (which fails on any 4xx) is not used.
 
@@ -15,22 +15,46 @@ test("an unknown service address is a 404, not a service page", async ({ request
   expect(response.status()).toBe(404);
 });
 
-test("every page sends the nosniff, referrer and frame headers", async ({ request }) => {
-  const headers = (await request.get("/")).headers();
-  expect(headers["x-content-type-options"]).toBe("nosniff");
-  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
-  expect(headers["content-security-policy"]).toContain("frame-ancestors 'self'");
+const FRAME_ANCESTORS =
+  "frame-ancestors 'self' https://bookchaowalit.com https://*.bookchaowalit.com";
+
+// The first service page, found the way a visitor finds it.
+async function servicePath(page: Page) {
+  await page.goto("/services/");
+  const href = await page.locator('main a[href^="/services/"]').first().getAttribute("href");
+  expect(href).toBeTruthy();
+  return href as string;
+}
+
+test("every page sends the nosniff, referrer and frame headers", async ({ page, request }) => {
+  for (const path of ["/", await servicePath(page)]) {
+    const headers = (await request.get(path)).headers();
+    expect(headers["x-content-type-options"], path).toBe("nosniff");
+    expect(headers["referrer-policy"], path).toBe("strict-origin-when-cross-origin");
+    // The whole value: an extra or missing origin fails.
+    expect(headers["content-security-policy"], path).toBe(FRAME_ANCESTORS);
+  }
 });
+
+// The rules of the robots.txt group that names `User-agent: *`. Groups are separated by a blank line.
+function wildcardRules(robots: string) {
+  const groups = robots.split(/\n\s*\n/).map((group) => group.split("\n").map((line) => line.trim()));
+  return groups.filter((lines) => lines.includes("User-Agent: *") || lines.includes("User-agent: *")).flat();
+}
 
 test("search engines are kept out: robots disallows all, the sitemap lists no pages, every page is noindex", async ({
   page,
   request,
 }) => {
   const robots = await (await request.get("/robots.txt")).text();
-  expect(robots).toContain("Disallow: /");
+  expect(wildcardRules(robots)).toContain("Disallow: /");
   expect(robots).not.toMatch(/^Sitemap:/m);
-  const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).not.toContain("<url>");
-  await page.goto("/");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.status()).toBe(200);
+  expect(await sitemap.text()).not.toContain("<url>");
+  // This site has no privacy page: the services index stands in as the third page.
+  for (const path of ["/", await servicePath(page), "/services/"]) {
+    expect((await page.goto(path))?.status(), path).toBe(200);
+    await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute("content", /noindex/);
+  }
 });
