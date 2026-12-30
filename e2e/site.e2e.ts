@@ -35,7 +35,7 @@ test("every link on the home page leads to an existing page and section, or to a
 }) => {
   await open(page);
   const hrefs = await page
-    .locator("header a, main a, footer a")
+    .locator("body a")
     .evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute("href") ?? ""))]);
   expect(hrefs.length).toBeGreaterThan(0);
   const home = new URL(page.url());
@@ -52,11 +52,12 @@ test("every link on the home page leads to an existing page and section, or to a
     if (href.includes("#")) {
       const found = await page.evaluate(
         ([html, id]) =>
-          id !== "" &&
-          new DOMParser().parseFromString(html, "text/html").getElementById(id) !== null,
+          [...new DOMParser().parseFromString(html, "text/html").querySelectorAll("[id]")].filter(
+            (element) => id !== "" && element.id === id,
+          ).length,
         [await response.text(), decodeURIComponent(target.hash.slice(1))],
       );
-      expect(found, `${href} names a section that is not on the page`).toBe(true);
+      expect(found, `${href} must name exactly one section of the page`).toBe(1);
     }
   }
   expect(outside.sort()).toEqual(OUTSIDE);
