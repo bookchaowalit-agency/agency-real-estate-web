@@ -47,7 +47,9 @@ test("every link on the home page leads to an existing page and section, or to a
       outside.push(href);
       continue;
     }
-    const response = await request.get(target.pathname + target.search);
+    const section = decodeURIComponent(target.hash.slice(1));
+    target.hash = "";
+    const response = await request.get(target.href);
     expect(response.status(), href).toBe(200);
     if (href.includes("#")) {
       const found = await page.evaluate(
@@ -55,7 +57,7 @@ test("every link on the home page leads to an existing page and section, or to a
           [...new DOMParser().parseFromString(html, "text/html").querySelectorAll("[id]")].filter(
             (element) => id !== "" && element.id === id,
           ).length,
-        [await response.text(), decodeURIComponent(target.hash.slice(1))],
+        [await response.text(), section],
       );
       expect(found, `${href} must name exactly one section of the page`).toBe(1);
     }
