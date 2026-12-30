@@ -18,16 +18,18 @@ test("an unknown service address is a 404, not a service page", async ({ request
 const FRAME_ANCESTORS =
   "frame-ancestors 'self' https://bookchaowalit.com https://*.bookchaowalit.com";
 
-// The first service page, found the way a visitor finds it.
-async function servicePath(page: Page) {
+// Every service page, found the way a visitor finds it.
+async function servicePaths(page: Page) {
   await page.goto("/services/");
-  const href = await page.locator('main a[href^="/services/"]').first().getAttribute("href");
-  expect(href).toBeTruthy();
-  return href as string;
+  const hrefs = await page
+    .locator('main a[href^="/services/"]')
+    .evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute("href") ?? ""))]);
+  expect(hrefs.length).toBeGreaterThan(0);
+  return hrefs;
 }
 
-test("every page sends the nosniff, referrer and frame headers", async ({ page, request }) => {
-  for (const path of ["/", await servicePath(page)]) {
+test("every page, the 404 page too, sends the nosniff, referrer and frame headers", async ({ page, request }) => {
+  for (const path of ["/", ...(await servicePaths(page)), "/services/", "/no-such-page/"]) {
     const headers = (await request.get(path)).headers();
     expect(headers["x-content-type-options"], path).toBe("nosniff");
     expect(headers["referrer-policy"], path).toBe("strict-origin-when-cross-origin");
@@ -52,8 +54,7 @@ test("search engines are kept out: robots disallows all, the sitemap lists no pa
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.status()).toBe(200);
   expect(await sitemap.text()).not.toContain("<url>");
-  // This site has no privacy page: the services index stands in as the third page.
-  for (const path of ["/", await servicePath(page), "/services/"]) {
+  for (const path of ["/", ...(await servicePaths(page)), "/services/"]) {
     expect((await page.goto(path))?.status(), path).toBe(200);
     await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute("content", /noindex/);
   }
