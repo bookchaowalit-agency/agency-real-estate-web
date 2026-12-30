@@ -18,22 +18,48 @@ test("the home page has one main heading and no form or field that collects data
   await expect(page.locator("form, input, textarea, select")).toHaveCount(0);
 });
 
-test("every link on the home page leads to an existing section or an existing page", async ({
+// Where the home page may lead outside this site. The tests do not call other sites, so a new or mistyped
+// address fails here until someone has opened it and put it on the list.
+const OUTSIDE = [
+  "https://agency.bookchaowalit.com/agencies",
+  "https://baanklang.vercel.app/post",
+  "https://baanklang.vercel.app/wanted",
+  "https://bookchaowalit.com/privacy",
+  "https://monitor.bookchaowalit.com/",
+  "mailto:bookchaowalit.work@gmail.com",
+];
+
+test("every link on the home page leads to an existing page and section, or to a known outside address", async ({
   page,
   request,
 }) => {
   await open(page);
   const hrefs = await page
-    .locator("header a[href], main a[href], footer a[href]")
+    .locator("header a, main a, footer a")
     .evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute("href") ?? ""))]);
   expect(hrefs.length).toBeGreaterThan(0);
+  const home = new URL(page.url());
+  const outside: string[] = [];
   for (const href of hrefs) {
-    if (href.startsWith("#") && href.length > 1) {
-      await expect(page.locator(`[id="${href.slice(1)}"]`), href).toHaveCount(1);
-    } else if (href.startsWith("/")) {
-      expect((await request.get(href)).status(), href).toBe(200);
+    expect(href.trim(), "a link without an address").not.toBe("");
+    const target = new URL(href, home);
+    if (target.origin !== home.origin) {
+      outside.push(href);
+      continue;
+    }
+    const response = await request.get(target.pathname + target.search);
+    expect(response.status(), href).toBe(200);
+    if (href.includes("#")) {
+      const found = await page.evaluate(
+        ([html, id]) =>
+          id !== "" &&
+          new DOMParser().parseFromString(html, "text/html").getElementById(id) !== null,
+        [await response.text(), decodeURIComponent(target.hash.slice(1))],
+      );
+      expect(found, `${href} names a section that is not on the page`).toBe(true);
     }
   }
+  expect(outside.sort()).toEqual(OUTSIDE);
 });
 
 test("a service page opens from the services list, carries its structured data and goes back home", async ({
